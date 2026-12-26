@@ -1,0 +1,40 @@
+{
+  "code": "BR",
+  "name": "Brazil",
+  "entity_types": [
+    "CPF",
+    "CNPJ"
+  ],
+  "patterns": [
+    {
+      "type": "CPF",
+      "regex": "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b",
+      "validator": "cpf_check",
+      "description": "Brazilian CPF (Cadastro de Pessoas Físicas), formatted 000.000.000-00"
+    },
+    {
+      "type": "CPF",
+      "regex": "\\b\\d{9}-\\d{2}\\b",
+      "validator": "cpf_check",
+      "description": "Brazilian CPF, 9 digits + hyphen + 2 check digits"
+    },
+    {
+      "type": "CPF",
+      "regex": "\\b\\d{11}\\b",
+      "validator": "cpf_check",
+      "description": "Brazilian CPF, 11 unformatted digits (check digits validated)"
+    },
+    {
+      "type": "CNPJ",
+      "regex": "\\b\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}\\b",
+      "validator": "cnpj_check",
+      "description": "Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica), formatted 00.000.000/0000-00"
+    },
+    {
+      "type": "CNPJ",
+      "regex": "\\b\\d{14}\\b",
+      "validator": "cnpj_check",
+      "description": "Brazilian CNPJ, 14 unformatted digits (check digits validated)"
+    }
+  ]
+}

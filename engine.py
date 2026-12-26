@@ -46,7 +46,7 @@ MODEL_GUIDE = (
 
 @dataclass
 class Settings:
-    packs: tuple[str, ...] = ("GENERIC", "CA", "US", "EU", "UA", "IRCC")
+    packs: tuple[str, ...] = ("GENERIC", "CA", "US", "EU", "UA", "IRCC", "BR")
     names: bool = True
     rule_ner: bool = True
     terms: tuple[str, ...] = ()

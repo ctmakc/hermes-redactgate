@@ -103,3 +103,32 @@ def test_real_vat_still_detected():
 
 def test_generic_iban_requires_checksum():
     assert [t for t in types("part number GB12 ABCD 1234 5678 90") if t[0].startswith("IBAN")] == []
+
+
+@pytest.mark.parametrize(
+    "text,etype,value",
+    [
+        ("CPF 529.982.247-25 on the form", "CPF", "529.982.247-25"),
+        ("cpf 52998224725 sem pontos", "CPF", "52998224725"),
+        ("cpf antigo 529982247-25", "CPF", "529982247-25"),
+        ("CNPJ 11.222.333/0001-81 no contrato", "CNPJ", "11.222.333/0001-81"),
+        ("cnpj 11222333000181", "CNPJ", "11222333000181"),
+    ],
+)
+def test_brazil_cpf_cnpj_detected(text, etype, value):
+    assert (etype, value) in types(text)
+
+
+@pytest.mark.parametrize(
+    "text,bad",
+    [
+        ("CPF 529.982.247-26 inválido", "CPF"),
+        ("CPF 111.111.111-11 não existe", "CPF"),
+        ("matrícula 20260005130", "CPF"),
+        ("CNPJ 11.222.333/0001-82 inválido", "CNPJ"),
+        ("CNPJ 11222333000182 inválido", "CNPJ"),
+        ("código 00000000000000", "CNPJ"),
+    ],
+)
+def test_brazil_bad_check_digits_rejected(text, bad):
+    assert not [t for t in types(text) if t[0] == bad]

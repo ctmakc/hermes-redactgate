@@ -25,7 +25,7 @@ from .redactgate_core.entities import EntitySpan
 from .redactgate_core.merge import merge_spans
 from .redactgate_core.regex_packs import Pack, available_pack_codes, load_packs
 
-DEFAULT_PACKS = ("GENERIC", "CA", "US", "EU", "UA", "IRCC")
+DEFAULT_PACKS = ("GENERIC", "CA", "US", "EU", "UA", "IRCC", "BR")
 
 _INVISIBLE = frozenset({0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x00AD, 0x180E})
 

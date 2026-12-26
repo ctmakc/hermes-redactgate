@@ -69,6 +69,29 @@ def ssn(rnd):
     return f"{rnd.randint(100, 665)}-{rnd.randint(10, 99)}-{rnd.randint(1000, 9999)}"
 
 
+def cpf(rnd):
+    body = "".join(str(rnd.randint(0, 9)) for _ in range(9))
+    r = sum(int(body[i]) * (10 - i) for i in range(9)) * 10 % 11
+    d1 = 0 if r == 10 else r
+    body += str(d1)
+    r = sum(int(body[i]) * (11 - i) for i in range(10)) * 10 % 11
+    d2 = 0 if r == 10 else r
+    n = body + str(d2)
+    return f"{n[:3]}.{n[3:6]}.{n[6:9]}-{n[9:]}"
+
+
+def cnpj(rnd):
+    def dv(seq, weights):
+        r = sum(int(a) * b for a, b in zip(seq, weights, strict=True)) % 11
+        return str(0 if r < 2 else 11 - r)
+
+    body = "".join(str(rnd.randint(0, 9)) for _ in range(12))
+    d1 = dv(body, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+    d2 = dv(body + d1, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+    n = body + d1 + d2
+    return f"{n[:2]}.{n[2:5]}.{n[5:8]}/{n[8:12]}-{n[12:]}"
+
+
 def iban_de(rnd):
     bban = "".join(str(rnd.randint(0, 9)) for _ in range(18))
     num = int("".join(str(int(c, 36)) for c in bban + "DE00"))
@@ -99,10 +122,13 @@ def conversation(rnd):
     vals["CREDIT_CARD"] = card(rnd)
     vals["SIN"] = sin(rnd)
     vals["SSN"] = ssn(rnd)
+    vals["CPF"] = cpf(rnd)
+    vals["CNPJ"] = cnpj(rnd)
     vals["IBAN"] = iban_de(rnd)
     user = (
         f"{name_phrase} wrote from {vals['EMAIL']} and {vals['PHONE']}. Card {vals['CREDIT_CARD']} was charged twice; "
         f"SIN {vals['SIN']}, US SSN {vals['SSN']}, refund to IBAN {vals['IBAN']}."
+        f" Doc CPF {vals['CPF']}, company CNPJ {vals['CNPJ']}."
     )
     tool_args = json.dumps({"command": f"grep -n '{vals['EMAIL']}' crm.csv"})
     tool_out = f"42: {name}, {vals['PHONE']}, {vals['IBAN']}"

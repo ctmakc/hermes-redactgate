@@ -129,6 +129,39 @@ def uci_check(s: str) -> bool:
     return 8 <= len(cleaned) <= 10 and cleaned.isdigit()
 
 
+def _only_digits(s: str) -> str:
+    """Strip every non-digit separator (dots, slashes, hyphens, spaces)."""
+    return re.sub(r"\D", "", s)
+
+
+def _mod11_dv(digits: str, weights: list[int]) -> int:
+    """Brazilian mod-11 check digit: remainder < 2 -> 0, else 11 - remainder."""
+    remainder = sum(int(d) * w for d, w in zip(digits, weights)) % 11
+    return 0 if remainder < 2 else 11 - remainder
+
+
+def cpf_check(s: str) -> bool:
+    """Brazilian CPF: 11 digits, two mod-11 check digits, not a repeated-digit placeholder."""
+    cleaned = _only_digits(s)
+    if len(cleaned) != 11 or len(set(cleaned)) == 1:
+        return False
+    if _mod11_dv(cleaned[:9], list(range(10, 1, -1))) != int(cleaned[9]):
+        return False
+    return _mod11_dv(cleaned[:10], list(range(11, 1, -1))) == int(cleaned[10])
+
+
+def cnpj_check(s: str) -> bool:
+    """Brazilian CNPJ: 14 digits, two mod-11 check digits, not a repeated-digit placeholder."""
+    cleaned = _only_digits(s)
+    if len(cleaned) != 14 or len(set(cleaned)) == 1:
+        return False
+    first = _mod11_dv(cleaned[:12], [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+    if first != int(cleaned[12]):
+        return False
+    second = _mod11_dv(cleaned[:13], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+    return second == int(cleaned[13])
+
+
 # Registry consumed by regex_packs.py to resolve a pattern's ``validator`` name.
 VALIDATORS: dict[str, Validator] = {
     "luhn": luhn,
@@ -140,6 +173,8 @@ VALIDATORS: dict[str, Validator] = {
     "edrpou_check": edrpou_check,
     "ipn_check": ipn_check,
     "uci_check": uci_check,
+    "cpf_check": cpf_check,
+    "cnpj_check": cnpj_check,
 }
 
 

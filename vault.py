@@ -30,6 +30,7 @@ from .redactgate_core.entities import EntitySpan
 _DIGIT_TYPES = {
     "PHONE", "CREDIT_CARD", "SIN", "SSN", "ITIN", "EIN", "IPN", "EDRPOU", "UCI",
     "BUSINESS_NUMBER", "GST_HST", "NEQ", "APPLICATION_NUMBER", "BANK_ACCOUNT",
+    "CPF", "CNPJ",
 }
 
 STRICT_RE = re.compile(r"\[\[([A-Z][A-Z0-9_]*)_([0-9a-f]{6})\]\]")

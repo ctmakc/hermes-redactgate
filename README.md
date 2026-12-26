@@ -107,8 +107,9 @@ phone and card, to the same provider. RedactGate:
 * **Detection.** RedactGate's jurisdiction packs with checksum validators: e-mail, phone,
   payment card (Luhn), IPv4/IPv6, IBAN (mod-97), date of birth near a keyword, Canada
   (SIN with Luhn, Business Number, GST/HST, Québec NEQ), US (SSN, ITIN, EIN), EU (IBAN, VAT),
-  Ukraine (IBAN, ІПН, ЄДРПОУ), IRCC (UCI, application numbers). Person names come from cue
-  words ("my client", "Dr.", "Dear", "patient", …), honorifics and a first-name list, plus
+  Ukraine (IBAN, ІПН, ЄДРПОУ), IRCC (UCI, application numbers), Brazil (CPF, CNPJ, both with
+  mod-11 check-digit validators). Person names come from cue words ("my client", "Dr.", "Dear",
+  "patient", …), honorifics and a first-name list, plus
   RedactGate's document rules for Ukrainian, Russian and English names, companies and addresses.
 * **A name found once is hidden everywhere.** When "my client Zebulon Moreau" is detected in
   your message, every later "Zebulon Moreau" or "Moreau" in tool output of that session is
@@ -170,7 +171,7 @@ settings form in Hermes Desktop.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `packs` | `[GENERIC, CA, US, EU, UA, IRCC]` | Detection packs; `ALL` for every pack. GENERIC is always on. |
+| `packs` | `[GENERIC, CA, US, EU, UA, IRCC, BR]` | Detection packs; `ALL` for every pack. GENERIC is always on. |
 | `names` | `true` | English chat name detection |
 | `rule_ner` | `true` | RedactGate document rules (people, companies, addresses; en/uk/ru) |
 | `terms` | `[]` | Extra words to always hide (case-insensitive) |
